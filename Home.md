@@ -30,6 +30,7 @@ Complete documentation for each Phorager command:
 
 ### Support
 
+- **[[SLURM Execution]]** - Setting up Phorager on a slurm HPC system
 - **[[Troubleshooting]]** - Common errors and solutions
 
 ## Three-Step Workflow
