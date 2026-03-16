@@ -22,7 +22,7 @@ phorager config set --backend singularity --db-location $PHO_HPC/databases --cac
 
 ### 3. submit jobs example
 
-``
+```
 #!/bin/bash -l
 #SBATCH --job-name=PHORAGER
 #SBATCH --output=errout_S/outputr%j.txt
@@ -50,4 +50,4 @@ echo "phorager prophage done"; date
 echo "phorager prophage started"; hostname; date
 phorager annotation --prophage $RESULT_DIR  --outdir $RESULT_DIR --threads 10 --resume
 echo "phorager prophage done"; date
-``
+```
