@@ -15,7 +15,39 @@ cp -r $PHO_HPC/phorager_v0.3.0-beta /qib/scratch/users/$USERNAME/phorager_v0.3.0
 
 ### 2. Run phorager config with the pre-specified locations
 ```
-export PATH="$PATH:/qib/scratch/users/$USERNAME/phorager_v0.3.0-beta
+export PATH="$PATH:/qib/scratch/users/$USERNAME/phorager_v0.3.0-beta"
 
 phorager config set --backend singularity --db-location $PHO_HPC/databases --cache-location $PHO_HPC/singularity_cache
 ```
+
+### 3. submit jobs example
+
+``
+#!/bin/bash -l
+#SBATCH --job-name=PHORAGER
+#SBATCH --output=errout_S/outputr%j.txt
+#SBATCH --error=errout_S/errors_%j.txt
+#SBATCH --partition=qib-long
+#SBATCH --time=100:00:00
+#SBATCH --ntasks=1
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=10
+#SBATCH --mem-per-cpu=40G
+
+source package /nbi/software/testing/bin/nextflow-22.10.7
+export NXF_OFFLINE='true'
+
+export PATH="$PATH:/qib/scratch/users/zar24gir/PHORAGING/PHORAGER_CLAIRE"
+GENOME_DIR="/path/to/your/genomes"
+RESULT_DIR="/path/to/your/phorager_results"
+
+## optional: run phorager genome command
+
+echo "phorager prophage started"; hostname; date
+phorager prophage --genome $GENOME_DIR --outdir $RESULT_DIR --threads 10 --resume
+echo "phorager prophage done"; date
+
+echo "phorager prophage started"; hostname; date
+phorager annotation --prophage $RESULT_DIR  --outdir $RESULT_DIR --threads 10 --resume
+echo "phorager prophage done"; date
+``
