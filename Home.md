@@ -17,6 +17,7 @@ Phorager is a comprehensive bioinformatics pipeline for bacterial genome quality
 ### Getting Started
 
 - **[[Quick Start]]** - Get up and running quickly with minimal setup
+- **[[QIB users]]** - Specific installation tutorial for QIB users
 
 ### Command Reference
 
