@@ -37,7 +37,7 @@ phorager config set --backend singularity --db-location $PHO_HPC/databases --cac
 source package /nbi/software/testing/bin/nextflow-22.10.7
 export NXF_OFFLINE='true'
 
-export PATH="$PATH:/qib/scratch/users/zar24gir/PHORAGING/PHORAGER_CLAIRE"
+export PATH="$PATH:/qib/scratch/users/$USERNAME/phorager_v0.3.0-beta"
 GENOME_DIR="/path/to/your/genomes"
 RESULT_DIR="/path/to/your/phorager_results"
 
