@@ -10,12 +10,12 @@ The Phorager pipeline is already installed and made available on the QIB cluster
 ### 1. Copy the latest phorager pipeline version to your home directory
 ```
 PHO_HPC="/qib/platforms/Informatics/transfer/outgoing/qib_pipelines/phorager"
-cp -r $PHO_HPC/phorager_v0.3.0-beta /qib/scratch/users/$USERNAME/phorager_v0.3.0-beta
+cp -r $PHO_HPC/phorager_v0.4.0-beta /qib/scratch/users/$USERNAME/phorager_v0.4.0-beta
 ```
 
 ### 2. Run phorager config with the pre-specified locations
 ```
-export PATH="$PATH:/qib/scratch/users/$USERNAME/phorager_v0.3.0-beta"
+export PATH="$PATH:/qib/scratch/users/$USERNAME/phorager_v0.4.0-beta"
 
 phorager config set --backend singularity --db-location $PHO_HPC/databases --cache-location $PHO_HPC/singularity_cache
 ```
@@ -37,7 +37,7 @@ phorager config set --backend singularity --db-location $PHO_HPC/databases --cac
 source package /nbi/software/testing/bin/nextflow-22.10.7
 export NXF_OFFLINE='true'
 
-export PATH="$PATH:/qib/scratch/users/$USERNAME/phorager_v0.3.0-beta"
+export PATH="$PATH:/qib/scratch/users/$USERNAME/phorager_v0.4.0-beta"
 GENOME_DIR="/path/to/your/genomes"
 RESULT_DIR="/path/to/your/phorager_results"
 
@@ -50,4 +50,10 @@ echo "phorager prophage done"; date
 echo "phorager prophage started"; hostname; date
 phorager annotation --prophage $RESULT_DIR  --outdir $RESULT_DIR --threads 10 --resume
 echo "phorager prophage done"; date
+
+# Optional: run phorager summary -- Bacterial genome QC metrics with prophage counts
+phorager summarize --type bacterial_genome --outdir results/
+
+# Optional: run phorager summary -- Per-prophage table with host, cluster, quality, and annotation
+phorager summarize --type prophage_table --outdir results/
 ```
