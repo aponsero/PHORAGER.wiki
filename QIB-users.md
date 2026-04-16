@@ -59,7 +59,7 @@ phorager annotation --prophage $RESULT_DIR  --outdir $RESULT_DIR --threads 10 --
 echo "phorager prophage done"; date
 
 # Optional: run phorager summary -- Bacterial genome QC metrics with prophage counts
-phorager  summarize --type bacterial_genome --annotation-outdir $RESULT_DIR --outdir $RESULT_DIR
+phorager  summarize --type bacterial_genome --bacterial-outdir $RESULT_DIR --annotation-outdir $RESULT_DIR --outdir $RESULT_DIR
 
 # Optional: run phorager summary -- Per-prophage table with host, cluster, quality, and annotation
 phorager  summarize --type prophage_table --annotation-outdir $RESULT_DIR --outdir $RESULT_DIR
