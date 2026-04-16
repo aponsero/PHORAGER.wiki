@@ -28,6 +28,7 @@ Complete documentation for each Phorager command:
 - **[[Bacterial Workflow]]** - Genome quality control and dereplication
 - **[[Prophage Workflow]]** - Integrated prophage detection
 - **[[Annotation Workflow]]** - Prophage annotation and clustering
+- **[[Summary Workflow]]** - Summary tables
 
 ### Support
 
