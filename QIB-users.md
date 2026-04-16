@@ -7,6 +7,13 @@ The Phorager pipeline is already installed and made available on the QIB cluster
 
 ## How do I use the pipeline on the QIB HPC?
 
+### O. OPTIONAL: Remove the old phorage version from your scratch
+
+```
+OLD_PHO="/qib/scratch/users/$USERNAME/phorager_v0.3.1-beta" ## previous version used
+rm -rf $OLD_PHO
+```
+
 ### 1. Copy the latest phorager pipeline version to your home directory
 ```
 PHO_HPC="/qib/platforms/Informatics/transfer/outgoing/qib_pipelines/phorager"
@@ -52,8 +59,9 @@ phorager annotation --prophage $RESULT_DIR  --outdir $RESULT_DIR --threads 10 --
 echo "phorager prophage done"; date
 
 # Optional: run phorager summary -- Bacterial genome QC metrics with prophage counts
-phorager summarize --type bacterial_genome --outdir results/
+phorager  summarize --type bacterial_genome --annotation-outdir $RESULT_DIR --outdir $RESULT_DIR
 
 # Optional: run phorager summary -- Per-prophage table with host, cluster, quality, and annotation
-phorager summarize --type prophage_table --outdir results/
+phorager  summarize --type prophage_table --annotation-outdir $RESULT_DIR --outdir $RESULT_DIR
+
 ```
