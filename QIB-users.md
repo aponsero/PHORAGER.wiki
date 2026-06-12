@@ -17,12 +17,12 @@ rm -rf $OLD_PHO
 ### 1. Copy the latest phorager pipeline version to your home directory
 ```
 PHO_HPC="/qib/platforms/Informatics/transfer/outgoing/qib_pipelines/phorager"
-cp -r $PHO_HPC/phorager_v0.4.0-beta /qib/scratch/users/$USERNAME/phorager_v0.4.0-beta
+cp -r $PHO_HPC/phorager_v0.5.0-beta /qib/scratch/users/$USERNAME/phorager_v0.5.0-beta
 ```
 
 ### 2. Run phorager config with the pre-specified locations
 ```
-export PATH="$PATH:/qib/scratch/users/$USERNAME/phorager_v0.4.0-beta"
+export PATH="$PATH:/qib/scratch/users/$USERNAME/phorager_v0.5.0-beta"
 
 phorager config set --backend singularity --db-location $PHO_HPC/databases --cache-location $PHO_HPC/singularity_cache
 ```
@@ -44,7 +44,7 @@ phorager config set --backend singularity --db-location $PHO_HPC/databases --cac
 source package /nbi/software/testing/bin/nextflow-22.10.7
 export NXF_OFFLINE='true'
 
-export PATH="$PATH:/qib/scratch/users/$USERNAME/phorager_v0.4.0-beta"
+export PATH="$PATH:/qib/scratch/users/$USERNAME/phorager_v0.5.0-beta"
 GENOME_DIR="/path/to/your/genomes"
 RESULT_DIR="/path/to/your/phorager_results"
 
