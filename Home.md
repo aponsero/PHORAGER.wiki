@@ -30,6 +30,10 @@ Complete documentation for each Phorager command:
 - **[[Annotation Workflow]]** - Prophage annotation and clustering
 - **[[Summary Workflow]]** - Summary tables
 
+### Datasets created using PHORAGER
+
+- **[[Datasets created with Phorager]]** - List of our PHORAGING efforts
+
 ### Support
 
 - **[[SLURM Execution]]** - Setting up Phorager on a slurm HPC system
