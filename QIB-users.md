@@ -65,3 +65,7 @@ phorager  summarize --type bacterial_genome --bacterial-outdir $RESULT_DIR --ann
 phorager  summarize --type prophage_table --annotation-outdir $RESULT_DIR --outdir $RESULT_DIR
 
 ```
+
+## Warning !
+
+Current known bug of the pipeline: Please note that running the pipeline onto your home directory does not work. Please make sure that your data and output folder is located on your scratch or in your research group folder.
